@@ -9,6 +9,7 @@ let
         hypr = "hypr";
         waybar = "waybar";
         nvim = "nvim";
+        tmux = "tmux";
     };
 in
 {
@@ -52,7 +53,7 @@ in
         # Launch hyprland on login if we have a display
         profileExtra = ''
             if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" -eq 1 ]; then
-                exec start-hyprland
+                exec start-hyprland 
             fi
         '';
         
@@ -72,9 +73,12 @@ in
         whitesur-cursors
         brave
         neovim
+        tmux
         ripgrep
         python3
         nodejs
         gcc
+        ghc
+        docker
     ];
 }
