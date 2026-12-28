@@ -78,7 +78,10 @@ in
         python3
         nodejs
         gcc
+        glibc
         ghc
         docker
+        gnumake
+        cmake
     ];
 }
