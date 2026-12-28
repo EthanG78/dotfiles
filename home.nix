@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 let
     dotfiles = "${config.home.homeDirectory}/dotfiles";
@@ -13,6 +13,8 @@ let
     };
 in
 {
+    imports = [ inputs.omp.homeManagerModules.default ];
+    
     home.username = "ethang";
     home.homeDirectory = "/home/ethang";
     home.stateVersion = "25.05";
@@ -58,6 +60,11 @@ in
         '';
         
         history.size = 10000;
+    };
+
+    # oh-my-pi AI coding harness configuration
+    programs.omp = {
+        enable = true;
     };
 
     # Loop over all defined config directories and create
