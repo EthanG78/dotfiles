@@ -54,7 +54,7 @@ in
 
         # Launch hyprland on login if we have a display
         profileExtra = ''
-            if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" -eq 1 ]; then
+            if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" -eq 1 ]; then 
                 exec start-hyprland 
             fi
         '';
@@ -90,5 +90,6 @@ in
         docker
         gnumake
         cmake
+        zathura
     ];
 }
